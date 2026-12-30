@@ -1,0 +1,151 @@
+{
+  "name": "physio-session-tracker",
+  "title": "Physio Session Tracker",
+  "headline": "physiotherapy clinic software for session packages, progress notes and home exercise plans",
+  "description": "Physiotherapy session package tracker: sessions left, notes, exercises",
+  "intro": "Physio Session Tracker is a free, open-source physiotherapy clinic tracker that counts the sessions used and left on each patient's package, keeps a progress note and pain score for every visit, and builds a printable home exercise plan the patient can tick off on their phone. It runs in the browser with sample data, so you can try every screen without creating an account.",
+  "audience": "It is for physiotherapy clinics, sports rehab centres and physios who do home visits, who sell sessions in packages and keep track of them on paper or in a spreadsheet. Owners see who is running low on sessions, who still owes money and how many sessions the clinic gave this week. Physios get one place for progress notes, pain scores and the home exercise plan. Developers get small, readable plain JavaScript they can build on for a real clinic.",
+  "accent": "#0b5d63",
+  "topics": [
+    "physiotherapy",
+    "physical-therapy",
+    "clinic-management",
+    "patient-management",
+    "session-tracker",
+    "exercise-plan",
+    "home-exercise-program",
+    "rehabilitation",
+    "progress-notes",
+    "appointment-booking",
+    "healthcare",
+    "open-source",
+    "javascript",
+    "demo",
+    "small-business",
+    "pakistan",
+    "localstorage",
+    "no-build"
+  ],
+  "screens": [
+    {
+      "name": "Today",
+      "path": "demo/#/today",
+      "text": "The day's visits for the front desk and physios: check in, call the patient in by voice, record the session, plus who is running low and who owes money.",
+      "shot": "1-today.png"
+    },
+    {
+      "name": "Patients",
+      "path": "demo/#/patients",
+      "text": "Every patient with their package, sessions used and left, balance, last and next visit, with search and filters.",
+      "shot": "6-patients.png"
+    },
+    {
+      "name": "Patient file",
+      "path": "demo/#/patient?id=p1",
+      "text": "Package and payments, a pain chart, every session with treatment and progress notes, booked visits and the home plan.",
+      "shot": "3-patient-file.png"
+    },
+    {
+      "name": "Exercise plan",
+      "path": "demo/#/plan?id=p1",
+      "text": "Build the home exercise plan from a library, set sets, reps, holds and times a day, see what the patient ticked and print the sheet.",
+      "shot": "5-exercise-plan.png"
+    },
+    {
+      "name": "Patient phone",
+      "path": "demo/#/home?patient=p1",
+      "text": "What the patient sees: sessions left, the next visit, today's exercises to tick off and a daily pain check-in.",
+      "shot": "4-patient-phone.png"
+    },
+    {
+      "name": "Reports",
+      "path": "demo/#/reports",
+      "text": "Sessions given, money received, packages started, missed visits, sessions by physio and who is due for a new package.",
+      "shot": "7-reports.png"
+    }
+  ],
+  "tip": "Open the exercise plan and the patient phone screen in two windows of the same browser side by side, then add an exercise or tick one off and watch the other window update within a second.",
+  "features": [
+    {
+      "title": "Sessions used and left",
+      "text": "Each saved session comes off the patient's package, so the count of sessions left is always right."
+    },
+    {
+      "title": "Running low list",
+      "text": "Patients with few sessions left show on the Today screen and in Reports, so the desk can offer the next package in time."
+    },
+    {
+      "title": "Day list for the front desk",
+      "text": "Mark patients as arrived or missed, see how long each one has waited and book the next visit."
+    },
+    {
+      "title": "Call patients in by voice",
+      "text": "Call in reads the patient's name and room out loud on the desk computer, with a switch to turn the voice off."
+    },
+    {
+      "title": "Progress notes and pain scores",
+      "text": "Record pain before and after, the treatment given and a note for every session, shown as a timeline and a chart."
+    },
+    {
+      "title": "Home exercise plan",
+      "text": "Pick exercises from a library or add your own, set sets, reps, hold time and times a day, and add a message."
+    },
+    {
+      "title": "Printable exercise sheet",
+      "text": "Print the plan with a tick box for each day of the week, plus a printable session record for each patient."
+    },
+    {
+      "title": "Patient phone view",
+      "text": "Patients see sessions left and the next visit, tick off exercises and send a daily pain check-in."
+    },
+    {
+      "title": "Payments and balances",
+      "text": "Record cash or bank transfer against a package, with part payments and the balance due on every screen."
+    },
+    {
+      "title": "Reports",
+      "text": "Sessions per day, sessions by physio, money received, packages started and missed visits for today, 7 or 30 days."
+    },
+    {
+      "title": "Your own prices",
+      "text": "Set the currency, package names, sessions and prices, physios, rooms and the treatment list in Settings."
+    },
+    {
+      "title": "Live sync",
+      "text": "Screens open in the same browser update each other within a second, with no server."
+    }
+  ],
+  "howItWorks": [
+    "Add the patient and start a package, such as 6 or 10 sessions, and record what they paid.",
+    "On the day, the front desk marks the patient as arrived and taps Call in when the physio is ready.",
+    "The physio records the session: pain before and after, treatment, a progress note and the next visit. One session comes off the package.",
+    "The physio builds the home exercise plan and prints the sheet or shares the phone view.",
+    "The patient ticks off exercises at home and sends a pain check-in, and the physio sees it before the next visit.",
+    "The owner checks who is running low, who owes money and how many sessions the clinic gave."
+  ],
+  "faq": [
+    {
+      "q": "How do I keep track of physiotherapy session packages?",
+      "a": "Sell the patient a package with a set number of sessions. Every time a session is recorded, one comes off that package, and the app shows sessions used, sessions left and any balance due."
+    },
+    {
+      "q": "What happens when a patient has no sessions left?",
+      "a": "The Today screen and the patient file mark the package as used up. When you record the next session, the form asks you to start a new package first."
+    },
+    {
+      "q": "Can patients see their exercise plan on their phone?",
+      "a": "Yes. The patient phone screen shows today's exercises, sessions left and the next visit. In this demo it works in the same browser only; a real setup needs a server so the patient's own phone gets the plan."
+    },
+    {
+      "q": "Can I print a home exercise sheet?",
+      "a": "Yes. The exercise plan screen has a Print sheet button. It prints the exercises, the amounts, your message and a tick box for each day of the week."
+    },
+    {
+      "q": "Does it diagnose patients or suggest treatment?",
+      "a": "No. It is a record-keeping tool. The physio decides the treatment and the exercises, and pain scores are what the patient reports."
+    }
+  ],
+  "customize": "`demo/data.js` (clinic, physios, package types and prices, treatments, the exercise library and the sample patients). The look is in `demo/styles.css`.",
+  "limits": "This is a demo with no server, so data lives in one browser: the front desk, the physio's tablet and the patient's own phone do not share records. A real setup needs a server and a database for that, plus backups. There are no staff accounts, so anyone with the link can open every screen. There are no online payments; Paid only records cash or a bank transfer the clinic has received. It does not send reminders by SMS or WhatsApp. It is a record-keeping tool only: it does not diagnose, suggest treatment or set exercise amounts, the physio decides those, and pain scores are what the patient reports. Package prices are sample numbers that you replace with your own.",
+  "videoDate": "2026-12-30"
+}

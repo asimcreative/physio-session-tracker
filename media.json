@@ -1,0 +1,321 @@
+{
+  "shots": [
+    {
+      "file": "1-today.png",
+      "caption": "The day's visits: check in, call the patient in and see who is running low",
+      "device": "desktop",
+      "path": "demo/#/today",
+      "steps": [
+        {
+          "click": "[data-patient=\"p2\"] [data-act=\"call\"]"
+        },
+        {
+          "eval": "document.querySelectorAll('.toast').forEach((t) => t.remove()); window.scrollTo(0, 0)"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "2-record-session.png",
+      "caption": "Record pain before and after, the treatment, a progress note and the next visit",
+      "device": "desktop",
+      "path": "demo/#/today",
+      "steps": [
+        {
+          "click": "[data-patient=\"p1\"] [data-act=\"arrived\"]"
+        },
+        {
+          "click": "[data-patient=\"p1\"] [data-act=\"call\"]"
+        },
+        {
+          "click": "[data-patient=\"p1\"] [data-act=\"session\"]"
+        },
+        {
+          "click": "#session-dialog label.scale-btn:has(input[name=\"pain-before\"][value=\"5\"])"
+        },
+        {
+          "click": "#session-dialog label.scale-btn:has(input[name=\"pain-after\"][value=\"3\"])"
+        },
+        {
+          "fill": [
+            "#s-note",
+            "Bends forward with less pain. Added bird dog to the home plan."
+          ]
+        },
+        {
+          "eval": "document.querySelectorAll('.toast').forEach((t) => t.remove())"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "3-patient-file.png",
+      "caption": "Each patient's package, payments, pain chart and progress notes in one file",
+      "device": "desktop",
+      "path": "demo/#/patient?id=p1",
+      "steps": [],
+      "fullPage": true
+    },
+    {
+      "file": "4-patient-phone.png",
+      "caption": "The patient sees sessions left, the next visit and today's exercises on their phone",
+      "device": "phone",
+      "path": "demo/#/home?patient=p1",
+      "steps": [
+        {
+          "click": "[data-done]"
+        },
+        {
+          "click": "[data-done]"
+        },
+        {
+          "eval": "document.querySelectorAll('.toast').forEach((t) => t.remove()); window.scrollTo(0, 0)"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "5-exercise-plan.png",
+      "caption": "Build the home exercise plan and see what the patient ticked this week",
+      "device": "desktop",
+      "path": "demo/#/plan?id=p1",
+      "steps": []
+    },
+    {
+      "file": "6-patients.png",
+      "caption": "Every patient with sessions used and left, balance due and the next visit",
+      "device": "desktop",
+      "path": "demo/#/patients",
+      "steps": []
+    },
+    {
+      "file": "7-reports.png",
+      "caption": "Sessions given, money received and who is due for a new package",
+      "device": "desktop",
+      "path": "demo/#/reports",
+      "steps": [
+        {
+          "click": "[data-range=\"month\"]"
+        }
+      ]
+    },
+    {
+      "file": "8-settings.png",
+      "caption": "Set your own currency, package prices, physios and treatments",
+      "device": "desktop",
+      "path": "demo/#/settings",
+      "steps": []
+    }
+  ],
+  "social": "1-today.png",
+  "video": {
+    "title": "Physio Session Tracker",
+    "subtitle": "Session packages, progress notes and home exercise plans for physio clinics.",
+    "scenes": [
+      {
+        "caption": "The front desk checks Ayesha in",
+        "device": "desktop",
+        "path": "demo/#/today",
+        "steps": [
+          {
+            "wait": 900
+          },
+          {
+            "click": "[data-patient=\"p1\"] [data-act=\"arrived\"]",
+            "after": 1300
+          },
+          {
+            "click": "[data-patient=\"p1\"] [data-act=\"call\"]",
+            "after": 1300
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "One session comes off her package",
+        "panes": [
+          {
+            "id": "desk",
+            "device": "tablet",
+            "path": "demo/#/today",
+            "label": "Physio tablet"
+          },
+          {
+            "id": "phone",
+            "device": "phone",
+            "path": "demo/#/home?patient=p1",
+            "label": "Ayesha's phone"
+          }
+        ],
+        "steps": [
+          {
+            "frame": "desk",
+            "click": "[data-patient=\"p1\"] [data-act=\"session\"]",
+            "after": 900
+          },
+          {
+            "frame": "desk",
+            "click": "#session-dialog label.scale-btn:has(input[name=\"pain-before\"][value=\"5\"])",
+            "after": 500
+          },
+          {
+            "frame": "desk",
+            "click": "#session-dialog label.scale-btn:has(input[name=\"pain-after\"][value=\"3\"])",
+            "after": 500
+          },
+          {
+            "frame": "desk",
+            "type": [
+              "#s-note",
+              "Bends forward with less pain."
+            ],
+            "after": 600
+          },
+          {
+            "frame": "desk",
+            "click": "#save-session",
+            "after": 1800
+          }
+        ],
+        "hold": 1000
+      },
+      {
+        "caption": "Pain scores build a progress chart",
+        "device": "desktop",
+        "path": "demo/#/patient?id=p1",
+        "steps": [
+          {
+            "wait": 1200
+          },
+          {
+            "scroll": 330,
+            "after": 1200
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "The physio adds an exercise",
+        "panes": [
+          {
+            "id": "plan",
+            "device": "tablet",
+            "path": "demo/#/plan?id=p1",
+            "label": "Exercise plan"
+          },
+          {
+            "id": "phone",
+            "device": "phone",
+            "path": "demo/#/home?patient=p1",
+            "label": "Ayesha's phone"
+          }
+        ],
+        "steps": [
+          {
+            "frame": "phone",
+            "scroll": 700,
+            "after": 700
+          },
+          {
+            "frame": "plan",
+            "click": "[data-add=\"bird-dog\"]",
+            "after": 1300
+          },
+          {
+            "frame": "plan",
+            "eval": "window.scrollTo({ top: 0, behavior: 'smooth' })",
+            "after": 600
+          },
+          {
+            "frame": "phone",
+            "scroll": 600,
+            "after": 900
+          }
+        ],
+        "hold": 900
+      },
+      {
+        "caption": "Ayesha ticks her exercises at home",
+        "keep": true,
+        "steps": [
+          {
+            "frame": "phone",
+            "eval": "window.scrollTo({ top: document.querySelector('.today-head').getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' })",
+            "after": 900
+          },
+          {
+            "frame": "phone",
+            "click": "[data-done]",
+            "after": 1000
+          },
+          {
+            "frame": "phone",
+            "click": "[data-done]",
+            "after": 1300
+          }
+        ],
+        "hold": 1300
+      },
+      {
+        "caption": "Take a payment and tap Paid",
+        "device": "desktop",
+        "path": "demo/#/patient?id=p2",
+        "steps": [
+          {
+            "wait": 900
+          },
+          {
+            "click": "[data-act=\"pay\"]",
+            "after": 1300
+          },
+          {
+            "click": "#pay-form label:has(input[value=\"bank\"])",
+            "after": 800
+          },
+          {
+            "click": "#mark-paid",
+            "after": 1400
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "See who needs a new package",
+        "device": "desktop",
+        "path": "demo/#/patients",
+        "steps": [
+          {
+            "wait": 1000
+          },
+          {
+            "click": "[data-filter=\"low\"]",
+            "after": 1500
+          }
+        ],
+        "hold": 700
+      },
+      {
+        "caption": "The owner checks the month",
+        "device": "desktop",
+        "path": "demo/#/reports",
+        "steps": [
+          {
+            "wait": 1000
+          },
+          {
+            "click": "[data-range=\"month\"]",
+            "after": 1600
+          }
+        ],
+        "hold": 1200
+      }
+    ],
+    "posterAt": 20
+  }
+}
